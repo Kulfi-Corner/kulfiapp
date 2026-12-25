@@ -48,7 +48,9 @@ create table cart_session_items (
   morning_qty   integer not null default 0 check (morning_qty >= 0),
   evening_qty   integer check (evening_qty >= 0),
   units_sold    integer check (units_sold >= 0),
-  -- Pieces sold straight from the freezer. No function writes this yet.
+  -- Pieces sold straight from the freezer. They count as revenue, so expected
+  -- revenue is (units_sold + non_cart_qty) * selling_price. No function writes
+  -- this yet. A flavour that was not on the cart has a row with morning_qty 0.
   non_cart_qty  integer not null default 0 check (non_cart_qty >= 0),
   -- Price when the flavour was first loaded, so later price edits do not
   -- change past days (FR-ADM-02).
