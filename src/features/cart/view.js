@@ -18,7 +18,7 @@ export const markup = `
     <div class="card">
       <div class="ctitle">🌅 Morning load-out</div>
       <p style="font-size:12px;color:var(--text-muted);margin-bottom:12px;">Quantities cannot exceed available freezer stock. Blocked flavours are shown in red.</p>
-      <div class="fg" id="morning-grid"></div>
+      <div id="morning-grid"></div>
       <div id="morning-err" class="err-inline" style="display:none;"></div>
       <div class="brow"><button class="btn btn-p" data-action="save-load">Save morning stock →</button></div>
     </div>
@@ -28,7 +28,7 @@ export const markup = `
     <div class="slabel">Enter what's left on the cart at end of day — these return to the freezer</div>
     <div class="card">
       <div class="ctitle">🌇 Evening return</div>
-      <div class="fg" id="evening-grid"></div>
+      <div id="evening-grid"></div>
       <div class="brow">
         <button class="btn btn-p" data-action="save-return">Calculate units sold →</button>
         <button class="btn btn-s" data-action="go-step" data-step="1">← Back</button>
@@ -45,7 +45,7 @@ export const markup = `
     </div>
     <div class="card">
       <div class="ctitle">📊 Breakdown by flavour</div>
-      <div class="sold-grid" id="sold-list"></div>
+      <div id="sold-list"></div>
     </div>
     <div class="brow">
       <button class="btn btn-p" data-action="go" data-to="recon">Go to reconciliation →</button>
@@ -63,12 +63,11 @@ export function buildMorningGrid(){
   const g=document.getElementById('morning-grid'); if(!g) return; g.innerHTML='';
   const af=activeFlavours();
   if(af.length===0){ g.innerHTML='<div style="color:var(--text-muted);font-size:13px;">No active flavours configured. Add flavours in the Admin module.</div>'; return; }
-  af.forEach(f=>{
-    const val=morningLoad()[f]||0, stock=freezerOf(f), isOut=stock===0;
-    const div=document.createElement('div'); div.className='fr'+(isOut?' blocked':'');
-    div.innerHTML=`<div class="fn">${f}</div><div class="qw"><button class="qb" data-action="step-load" data-flavour="${f}" data-delta="-1" ${isOut?'disabled':''}>−</button><input class="qi" id="morning-grid-${f}" data-flavour="${f}" value="${val}" min="0" max="${stock}" ${isOut?'disabled':''}><button class="qb" data-action="step-load" data-flavour="${f}" data-delta="1" ${isOut?'disabled':''}>+</button></div><div class="fsub ${STOCK_CLASS[stockStatus(stock, reorderOf(f))]}">Freezer: ${stock}</div>`;
-    g.appendChild(div);
+  const rows=af.map(f=>{
+    const val=morningLoad()[f]||0, stock=freezerOf(f), off=stock===0?'disabled':'';
+    return `<tr class="${off?'blocked':''}"><td>${f}</td><td class="num fsub ${STOCK_CLASS[stockStatus(stock, reorderOf(f))]}">${stock}</td><td class="num"><div class="qw"><button class="qb" data-action="step-load" data-flavour="${f}" data-delta="-1" ${off}>−</button><input class="qi" id="morning-grid-${f}" data-flavour="${f}" value="${val}" min="0" max="${stock}" ${off}><button class="qb" data-action="step-load" data-flavour="${f}" data-delta="1" ${off}>+</button></div></td></tr>`;
   });
+  g.innerHTML=`<table class="ltable qtable"><thead><tr><th>Flavour</th><th class="num">In freezer</th><th class="num">Load on cart</th></tr></thead><tbody>${rows.join('')}</tbody></table>`;
 }
 export function goStep(n){
   document.querySelectorAll('.scontent').forEach(s=>s.classList.remove('active'));
@@ -81,6 +80,6 @@ export function renderUnitsSold(loadedFlavours){
   document.getElementById('c-total').textContent=totalSold(sold);
   document.getElementById('c-rev').textContent=fmt(expectedRevenue(sold, priceOf));
   document.getElementById('c-count').textContent=loadedFlavours.filter(f=>sold[f]>0).length;
-  const list=document.getElementById('sold-list'); list.innerHTML='';
-  loadedFlavours.forEach(f=>{ if(sold[f]>0){ const d=document.createElement('div'); d.className='si'; d.innerHTML=`<div class="sn">${f}</div><div class="sd"><div class="sq">${sold[f]} pcs @ ${fmt(priceOf(f))}</div><div class="sr">${fmt(sold[f]*priceOf(f))}</div></div>`; list.appendChild(d); } });
+  const rows=loadedFlavours.filter(f=>sold[f]>0).map(f=>`<tr><td>${f}</td><td class="num">${sold[f]}</td><td class="num">${fmt(priceOf(f))}</td><td class="num">${fmt(sold[f]*priceOf(f))}</td></tr>`);
+  document.getElementById('sold-list').innerHTML=rows.length?`<table class="ltable qtable"><thead><tr><th>Flavour</th><th class="num">Sold</th><th class="num">Price</th><th class="num">Revenue</th></tr></thead><tbody>${rows.join('')}</tbody></table>`:'';
 }

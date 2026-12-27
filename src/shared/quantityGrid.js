@@ -16,12 +16,11 @@ export function buildGrid(id, stateObj, defaults){
   const g=document.getElementById(id); if(!g) return; g.innerHTML='';
   const flavoursWithData = Object.keys(defaults).filter(f=>defaults[f]>0);
   if(flavoursWithData.length===0){ g.innerHTML='<div style="color:var(--text-muted);font-size:13px;">No morning stock loaded yet.</div>'; return; }
-  flavoursWithData.forEach(f=>{
+  const rows=flavoursWithData.map(f=>{
     const val=stateObj[f]!==undefined?stateObj[f]:(defaults[f]||0);
-    const div=document.createElement('div'); div.className='fr';
-    div.innerHTML=`<div class="fn">${f}</div>${stepper(id, f, val)}<div class="fsub">Loaded: ${defaults[f]||0}</div>`;
-    g.appendChild(div);
+    return `<tr><td>${f}</td><td class="num">${defaults[f]||0}</td><td class="num">${stepper(id, f, val)}</td></tr>`;
   });
+  g.innerHTML=`<table class="ltable qtable"><thead><tr><th>Flavour</th><th class="num">Loaded</th><th class="num">Returned</th></tr></thead><tbody>${rows.join('')}</tbody></table>`;
 }
 
 export function stepQuantity(grid,f,delta){ const inp=document.getElementById(grid+'-'+f); if(!inp) return; inp.value=Math.max(0,(parseInt(inp.value)||0)+delta); }
