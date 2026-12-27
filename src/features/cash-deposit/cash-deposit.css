@@ -1,0 +1,7 @@
+.setup-box{background:var(--saffron-light);border:1px solid var(--saffron-border);border-radius:10px;padding:20px;margin-bottom:18px;}
+.setup-box h3{font-size:14px;font-weight:600;margin-bottom:4px;color:var(--saffron-dark);}
+.setup-box p{font-size:13px;color:var(--saffron-dark);margin-bottom:14px;}
+.setup-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;}
+.setup-row label{font-size:13px;color:var(--saffron-dark);font-weight:500;min-width:130px;}
+.setup-row input{padding:8px 12px;border:1px solid var(--saffron-border);border-radius:var(--radius);font-size:14px;font-weight:600;background:var(--surface-2);color:var(--text-primary);width:140px;}
+.setup-row input:focus{outline:2px solid var(--saffron);outline-offset:1px;border-color:transparent;}

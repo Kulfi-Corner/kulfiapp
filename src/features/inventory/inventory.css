@@ -1,0 +1,5 @@
+.inv-table{width:100%;border-collapse:collapse;}
+.inv-table td,.inv-table th{padding:10px 12px;border-bottom:1px solid var(--border);font-size:13px;text-align:left;}
+.inv-table th{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;color:var(--text-muted);background:var(--surface-0);}
+.inv-table tr:last-child td{border-bottom:none;}
+.inv-table .num{text-align:right;}
