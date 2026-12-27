@@ -4,11 +4,11 @@
 .stab.active{background:var(--saffron);color:#fff;}
 .stab.done{background:var(--ok-bg);color:var(--ok-text);}
 .scontent{display:none;}.scontent.active{display:block;}
-.sold-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px;}
-.si{background:var(--surface-0);border:1px solid var(--border);border-radius:var(--radius);padding:10px 14px;display:flex;justify-content:space-between;align-items:center;}
-.sn{font-size:13px;font-weight:500;}
-.sd{text-align:right;}.sq{font-size:12px;color:var(--text-secondary);}.sr{font-size:13px;font-weight:600;color:var(--saffron-dark);}
+.qtable .num{text-align:right;}
+.qtable .qw{justify-content:flex-end;}
+.qtable .fsub{font-size:13px;}
+.qtable tr.blocked td{background:var(--err-bg);}
 @media(max-width:600px){
-  .sold-grid{grid-template-columns:1fr 1fr;}
+  .qtable td,.qtable th{padding:8px 6px;}
   .steps{flex-direction:column;}
 }
